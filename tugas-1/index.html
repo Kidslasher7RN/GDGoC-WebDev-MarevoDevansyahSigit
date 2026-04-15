@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran seleksi lomba silat STS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <h1>STS Jatim – Sedulur Tunggal Silat Jawa Timur</h1>
+      <p class="tagline"></p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Portal STS-Jatim</h2>
+        <p class="about-text">
+          Portal pendaftaran peserta seleksi lomba silat STS region Jawa TImur
+          tahun
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Tata cara pendaftaran</h2>
+        <ul>
+          <li>Isi form pendaftaran</li>
+          <li>Jangan lupa register</li>
+          <li>Cek nomer pendaftaran dan tanggal seleksi</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Form Pendaftaran</h2>
+
+        <form id="registration-form" class="form">
+          <div class="form-group">
+            <label for="name">Nama lengkap</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp">No. WhatsApp</label>
+            <input
+              id="whatsapp"
+              name="whatsapp"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              placeholder="Contoh: 081234567890"
+              pattern="^[0-9+][0-9\s-]{7,}$"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="belt">Sabuk</label>
+            <select id="belt" name="belt" required>
+              <option value="" selected>Pilih sabuk</option>
+              <option value="putih">Putih</option>
+              <option value="kuning">Kuning</option>
+              <option value="hijau">Hijau</option>
+              <option value="biru">Biru</option>
+              <option value="coklat">Coklat</option>
+              <option value="hitam">Hitam</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-inline">
+            <label for="join-wa">
+              <input id="join-wa" name="join-wa" type="checkbox" />
+              (data yang dimasukkan sudah benar)
+            </label>
+          </div>
+
+          <button id="register-btn" type="submit" class="btn-primary" disabled>
+            Daftar
+          </button>
+
+          <p id="error-message" class="message error"></p>
+          <p id="success-message" class="message success"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Jadwal Seleksi</h2>
+        <ul id="participants-list" class="participants-list"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built for GDGoC ITS Web Foundations.</p>
+    </footer>
+
+    <div id="success-modal" class="modal" aria-hidden="true">
+      <div class="modal__overlay" data-close="true"></div>
+      <div
+        class="modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="success-modal-title"
+      >
+        <div class="modal__header">
+          <h3 id="success-modal-title">Registrasi Berhasil</h3>
+          <button
+            type="button"
+            class="modal__close"
+            aria-label="Close"
+            data-close="true"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="modal__body">
+          <p class="modal__lead">Data pendaftaran kamu:</p>
+          <ul class="modal__list">
+            <li>
+              <strong>No. Registrasi:</strong> <span id="modal-regno">-</span>
+            </li>
+            <li><strong>Nama:</strong> <span id="modal-name">-</span></li>
+            <li><strong>No. WhatsApp:</strong> <span id="modal-wa">-</span></li>
+            <li><strong>Sabuk:</strong> <span id="modal-belt">-</span></li>
+            <li>
+              <strong>Tanggal Seleksi:</strong> <span id="modal-date">-</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn-primary" data-close="true">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
